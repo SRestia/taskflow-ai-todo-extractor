@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // One canonical host: localhost and 127.0.0.1 keep separate cookies, and every OAuth
+      // callback lives on https://localhost:5174 (the manual's origin, which Slack and Zoom accept).
+      // Ports 5173 and 5174 already share a session.
+      if (location.hostname === "127.0.0.1") {
+        location.replace(location.href.replace("//127.0.0.1", "//localhost"));
+      }
+    </script>
+    <meta name="description" content="TaskFlow turns your inbox, chat and meetings into one calm task list and calendar." />
+    <meta name="theme-color" content="#ebe9e2" />
+    <script>
+      // Apply the saved theme before the first paint so night mode never flashes white.
+      try {
+        if (localStorage.getItem("taskflow-theme") === "night") {
+          document.documentElement.dataset.theme = "night";
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#171c20");
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>TaskFlow</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

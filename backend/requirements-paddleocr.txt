@@ -1,0 +1,4 @@
+# Local PaddleOCR Chinese/mixed-language vision adapter.
+# ONNX Runtime avoids PaddlePaddle's native ARM64 inference SIGSEGV in Docker.
+paddleocr==3.7.0
+onnxruntime==1.23.2

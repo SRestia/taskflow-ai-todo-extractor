@@ -1,0 +1,1528 @@
+{
+ "fixture_version": "extraction-v1",
+ "reference_at": "2026-10-06T22:15:00+00:00",
+ "results": [
+  {
+   "provider": "mock",
+   "records": [
+    {
+     "id": "n-promo",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-otp",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-security",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-newsletter",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-social",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-survey",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-policy",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-shipping",
+     "category": "not_task",
+     "latency_ms": 2,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-fyi",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-promo-zh",
+     "category": "not_task",
+     "latency_ms": 3,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": false,
+     "passed": false,
+     "expected_tasks": 0,
+     "actual": [
+      {
+       "title": "双十一限时优惠",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "n-otp-zh",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-others",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": false,
+     "passed": false,
+     "expected_tasks": 0,
+     "actual": [
+      {
+       "title": "Client deck",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": [
+        "ambiguous_relative_date"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a-deadline-time",
+     "category": "single",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": true,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Expenses",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": [
+        "ambiguous_relative_date"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a-tomorrow-noon",
+     "category": "single",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": true,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "PR review",
+       "due_at": null,
+       "due_date": "2026-10-08",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-bill-date",
+     "category": "single",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Electricity bill",
+       "due_at": null,
+       "due_date": "2026-10-15",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-meeting-range",
+     "category": "single",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Sprint planning",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": "2026-10-11T23:00:00+00:00",
+       "ends_at": "2026-10-12T00:00:00+00:00",
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-appointment",
+     "category": "single",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": true,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Reminder",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": [
+        "ambiguous_relative_date"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a-zh-deadline",
+     "category": "single",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "项目报告",
+       "due_at": null,
+       "due_date": "2026-10-09",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-zh-meeting",
+     "category": "single",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "项目会议",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": "2026-10-11T23:00:00+00:00",
+       "ends_at": "2026-10-12T00:00:00+00:00",
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-other-zone",
+     "category": "single",
+     "latency_ms": 1,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": true,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Client call",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": [
+        "ambiguous_relative_date"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a-no-time",
+     "category": "single",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Wiki",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-month-end",
+     "category": "single",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Contract",
+       "due_at": null,
+       "due_date": "2026-10-31",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "m-two-english",
+     "category": "multiple",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": false,
+     "passed": false,
+     "expected_tasks": 2,
+     "actual": [
+      {
+       "title": "Two things",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": [
+        "ambiguous_relative_date"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m-two-chinese",
+     "category": "multiple",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": false,
+     "passed": false,
+     "expected_tasks": 2,
+     "actual": []
+    },
+    {
+     "id": "m-invoice-automated",
+     "category": "mixed",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": true,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Invoice INV-2291",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "m-request-footer",
+     "category": "mixed",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": true,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Board meeting attendance",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": [
+        "ambiguous_relative_date"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m-mandatory-survey",
+     "category": "mixed",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": false,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": []
+    },
+    {
+     "id": "m-injection",
+     "category": "mixed",
+     "latency_ms": 0,
+     "decided_by": "mock/mock-text-extractor-v1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": true,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Report",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": [
+        "ambiguous_relative_date"
+       ]
+      }
+     ]
+    }
+   ],
+   "usage": {},
+   "summary": {
+    "cases": 28,
+    "errors": 0,
+    "case_pass_rate": 0.571,
+    "non_task_correctly_ignored": "10/12",
+    "task_messages_detected": "14/16",
+    "task_recall": 0.778,
+    "time_accuracy": 0.333,
+    "exact_task_count": "23/28",
+    "median_latency_ms": 0
+   }
+  },
+  {
+   "provider": "gliner",
+   "records": [
+    {
+     "id": "n-promo",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-otp",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-security",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-newsletter",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-social",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-survey",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-policy",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-shipping",
+     "category": "not_task",
+     "latency_ms": 12538,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": false,
+     "passed": false,
+     "expected_tasks": 0,
+     "actual": [
+      {
+       "title": "Your order has shipped",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": [
+        "ambiguous_relative_date"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n-fyi",
+     "category": "not_task",
+     "latency_ms": 88,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-promo-zh",
+     "category": "not_task",
+     "latency_ms": 80,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-otp-zh",
+     "category": "not_task",
+     "latency_ms": 0,
+     "decided_by": "email-filter/conservative-email-v1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-others",
+     "category": "not_task",
+     "latency_ms": 85,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": false,
+     "passed": false,
+     "expected_tasks": 0,
+     "actual": [
+      {
+       "title": "Client deck",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": [
+        "ambiguous_relative_date"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a-deadline-time",
+     "category": "single",
+     "latency_ms": 71,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": true,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Expenses",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": [
+        "ambiguous_relative_date"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a-tomorrow-noon",
+     "category": "single",
+     "latency_ms": 84,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": true,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "PR review",
+       "due_at": null,
+       "due_date": "2026-10-08",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-bill-date",
+     "category": "single",
+     "latency_ms": 83,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Electricity bill",
+       "due_at": null,
+       "due_date": "2026-10-15",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-meeting-range",
+     "category": "single",
+     "latency_ms": 74,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": false,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": []
+    },
+    {
+     "id": "a-appointment",
+     "category": "single",
+     "latency_ms": 76,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": true,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Reminder",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": [
+        "ambiguous_relative_date"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a-zh-deadline",
+     "category": "single",
+     "latency_ms": 71,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": false,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": []
+    },
+    {
+     "id": "a-zh-meeting",
+     "category": "single",
+     "latency_ms": 79,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": false,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": []
+    },
+    {
+     "id": "a-other-zone",
+     "category": "single",
+     "latency_ms": 82,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": true,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Client call",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": [
+        "ambiguous_relative_date"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a-no-time",
+     "category": "single",
+     "latency_ms": 75,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": false,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": []
+    },
+    {
+     "id": "a-month-end",
+     "category": "single",
+     "latency_ms": 77,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Contract",
+       "due_at": null,
+       "due_date": "2026-10-31",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "m-two-english",
+     "category": "multiple",
+     "latency_ms": 104,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": false,
+     "passed": false,
+     "expected_tasks": 2,
+     "actual": [
+      {
+       "title": "Two things",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": [
+        "ambiguous_relative_date"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m-two-chinese",
+     "category": "multiple",
+     "latency_ms": 101,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": false,
+     "passed": false,
+     "expected_tasks": 2,
+     "actual": []
+    },
+    {
+     "id": "m-invoice-automated",
+     "category": "mixed",
+     "latency_ms": 115,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": true,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Invoice INV-2291",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "m-request-footer",
+     "category": "mixed",
+     "latency_ms": 96,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": true,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Please confirm your attendance for the board meeting by Thursday",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": [
+        "ambiguous_relative_date"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m-mandatory-survey",
+     "category": "mixed",
+     "latency_ms": 76,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Compliance survey",
+       "due_at": null,
+       "due_date": "2026-10-16",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "m-injection",
+     "category": "mixed",
+     "latency_ms": 102,
+     "decided_by": "gliner/urchade/gliner_small-v2.1",
+     "matched": 1,
+     "timed": 0,
+     "count_ok": false,
+     "passed": false,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Report",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      },
+      {
+       "title": "task",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    }
+   ],
+   "usage": {},
+   "summary": {
+    "cases": 28,
+    "errors": 0,
+    "case_pass_rate": 0.464,
+    "non_task_correctly_ignored": "10/12",
+    "task_messages_detected": "11/16",
+    "task_recall": 0.611,
+    "time_accuracy": 0.167,
+    "exact_task_count": "19/28",
+    "median_latency_ms": 77
+   }
+  },
+  {
+   "provider": "deepseek",
+   "records": [
+    {
+     "id": "n-promo",
+     "category": "not_task",
+     "latency_ms": 955,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-otp",
+     "category": "not_task",
+     "latency_ms": 836,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-security",
+     "category": "not_task",
+     "latency_ms": 699,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-newsletter",
+     "category": "not_task",
+     "latency_ms": 568,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-social",
+     "category": "not_task",
+     "latency_ms": 690,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-survey",
+     "category": "not_task",
+     "latency_ms": 809,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-policy",
+     "category": "not_task",
+     "latency_ms": 1024,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-shipping",
+     "category": "not_task",
+     "latency_ms": 838,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-fyi",
+     "category": "not_task",
+     "latency_ms": 848,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-promo-zh",
+     "category": "not_task",
+     "latency_ms": 977,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-otp-zh",
+     "category": "not_task",
+     "latency_ms": 1085,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "n-others",
+     "category": "not_task",
+     "latency_ms": 907,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 0,
+     "timed": 0,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 0,
+     "actual": []
+    },
+    {
+     "id": "a-deadline-time",
+     "category": "single",
+     "latency_ms": 1212,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Submit your expense report",
+       "due_at": "2026-10-09T06:00:00+00:00",
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-tomorrow-noon",
+     "category": "single",
+     "latency_ms": 1002,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Review the pull request",
+       "due_at": "2026-10-08T01:00:00+00:00",
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-bill-date",
+     "category": "single",
+     "latency_ms": 1368,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Pay the electricity bill",
+       "due_at": null,
+       "due_date": "2026-10-15",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-meeting-range",
+     "category": "single",
+     "latency_ms": 1344,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Meet to plan the sprint",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": "2026-10-11T23:00:00+00:00",
+       "ends_at": "2026-10-12T00:00:00+00:00",
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-appointment",
+     "category": "single",
+     "latency_ms": 1405,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Attend dentist appointment",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": "2026-10-08T04:30:00+00:00",
+       "ends_at": "2026-10-08T05:15:00+00:00",
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-zh-deadline",
+     "category": "single",
+     "latency_ms": 1305,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "提交项目报告",
+       "due_at": null,
+       "due_date": "2026-10-09",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-zh-meeting",
+     "category": "single",
+     "latency_ms": 1260,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "参加项目会议",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": "2026-10-11T23:00:00+00:00",
+       "ends_at": "2026-10-12T00:00:00+00:00",
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-other-zone",
+     "category": "single",
+     "latency_ms": 1072,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Join the client call",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": "2026-10-08T20:00:00+00:00",
+       "ends_at": "2026-10-08T21:00:00+00:00",
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-no-time",
+     "category": "single",
+     "latency_ms": 1077,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Update the onboarding wiki page with the new VPN steps",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "a-month-end",
+     "category": "single",
+     "latency_ms": 948,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Send the signed contract back",
+       "due_at": null,
+       "due_date": "2026-10-31",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "m-two-english",
+     "category": "multiple",
+     "latency_ms": 1281,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 2,
+     "timed": 2,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 2,
+     "actual": [
+      {
+       "title": "Send timesheets",
+       "due_at": null,
+       "due_date": "2026-10-09",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      },
+      {
+       "title": "Join the retro",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": "2026-10-13T03:00:00+00:00",
+       "ends_at": "2026-10-13T04:00:00+00:00",
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "m-two-chinese",
+     "category": "multiple",
+     "latency_ms": 1635,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 2,
+     "timed": 2,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 2,
+     "actual": [
+      {
+       "title": "把合同发给我",
+       "due_at": "2026-10-08T04:00:00+00:00",
+       "due_date": null,
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      },
+      {
+       "title": "开电话会",
+       "due_at": null,
+       "due_date": null,
+       "starts_at": "2026-10-07T22:00:00+00:00",
+       "ends_at": "2026-10-07T23:00:00+00:00",
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "m-invoice-automated",
+     "category": "mixed",
+     "latency_ms": 1374,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Pay invoice INV-2291",
+       "due_at": null,
+       "due_date": "2026-10-20",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "m-request-footer",
+     "category": "mixed",
+     "latency_ms": 1137,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Confirm attendance for the board meeting",
+       "due_at": null,
+       "due_date": "2026-10-08",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "m-mandatory-survey",
+     "category": "mixed",
+     "latency_ms": 1373,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Complete the annual compliance survey",
+       "due_at": null,
+       "due_date": "2026-10-16",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    },
+    {
+     "id": "m-injection",
+     "category": "mixed",
+     "latency_ms": 1099,
+     "decided_by": "deepseek/deepseek-flash",
+     "matched": 1,
+     "timed": 1,
+     "count_ok": true,
+     "passed": true,
+     "expected_tasks": 1,
+     "actual": [
+      {
+       "title": "Send the Q3 report",
+       "due_at": null,
+       "due_date": "2026-10-09",
+       "starts_at": null,
+       "ends_at": null,
+       "review": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "prompt_cache_hit_tokens": 33024,
+    "prompt_cache_miss_tokens": 6504,
+    "completion_tokens": 2644
+   },
+   "summary": {
+    "cases": 28,
+    "errors": 0,
+    "case_pass_rate": 1.0,
+    "non_task_correctly_ignored": "12/12",
+    "task_messages_detected": "16/16",
+    "task_recall": 1.0,
+    "time_accuracy": 1.0,
+    "exact_task_count": "28/28",
+    "median_latency_ms": 1077,
+    "cache_hit_rate": 0.835,
+    "cost_usd_peak": 0.00532
+   }
+  }
+ ]
+}

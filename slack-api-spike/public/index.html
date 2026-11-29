@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slack API Spike</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div><h1>Slack API Spike</h1><p id="status">Checking connection...</p></div>
+      <div class="actions">
+        <a class="button primary" href="/auth/slack">Install Slack app</a>
+        <button id="refreshButton" class="button" type="button">Refresh data</button>
+        <button id="logoutButton" class="button danger" type="button">Disconnect</button>
+      </div>
+    </header>
+    <main>
+      <section class="column">
+        <div class="columnHeader"><h2>Conversations</h2><span id="conversationCount">0</span></div>
+        <div id="conversationList" class="list"></div>
+      </section>
+      <section class="column">
+        <div class="columnHeader"><h2>Recent messages</h2><span id="messageCount">0</span></div>
+        <div id="messageList" class="list"></div>
+      </section>
+    </main>
+    <script src="/main.js" type="module"></script>
+  </body>
+</html>

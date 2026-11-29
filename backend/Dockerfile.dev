@@ -1,0 +1,16 @@
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+
+# Only application and source-adapter dependencies. No model/OCR packages or weights.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends netcat-openbsd \
+    && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt requirements-sources.txt ./
+RUN pip install --no-cache-dir -r requirements.txt -r requirements-sources.txt && pip check
+COPY . .
+RUN sed -i 's/\r$//' /app/entrypoint.sh
+
+EXPOSE 8000
+CMD ["sh", "/app/entrypoint.sh"]

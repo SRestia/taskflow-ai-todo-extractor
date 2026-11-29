@@ -1,0 +1,126 @@
+# TaskFlow cloud deploy: API engines only (no local model, no OCR), behind the host's Caddy.
+# Runs as its own project in /opt/taskflow on a host it shares with other services, so every
+# container has a hard memory cap, a CPU cap, low CPU priority and a high OOM score: under
+# pressure the kernel and scheduler sacrifice TaskFlow first. Only 127.0.0.1:8095 is published.
+name: taskflow
+
+x-limits: &limits
+  restart: unless-stopped
+  cpu_shares: 128            # default is 1024: other containers win any CPU contention
+  oom_score_adj: 800         # killed before anything else if the host runs out of memory
+  logging: {driver: json-file, options: {max-size: 5m, max-file: "3"}}
+  networks: [taskflow]
+
+x-backend: &backend
+  <<: *limits
+  image: taskflow-backend:${TASKFLOW_VERSION:?set TASKFLOW_VERSION}
+  env_file: ./secrets/taskflow.env
+  environment: &backend-environment
+    DJANGO_DEBUG: "false"
+    DJANGO_BEHIND_HTTPS_PROXY: "true"
+    # 127.0.0.1 is for the container health check; only the domain is routed from outside.
+    DJANGO_ALLOWED_HOSTS: ${TASKFLOW_DOMAIN:?set TASKFLOW_DOMAIN},127.0.0.1,localhost
+    CORS_ALLOWED_ORIGINS: https://${TASKFLOW_DOMAIN}
+    CSRF_TRUSTED_ORIGINS: https://${TASKFLOW_DOMAIN}
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: "5432"
+    POSTGRES_DB: taskflow
+    POSTGRES_USER: taskflow
+    REDIS_URL: redis://redis:6379/0
+    AI_TEXT_PROVIDER: deepseek      # users bring their own key on the Connections page
+    AI_VISION_PROVIDER: placeholder
+    AI_LOCAL_MODEL_ENABLED: "false"
+    # Source OAuth: client IDs and secrets live in secrets/taskflow.env; each app must list these callbacks.
+    SOURCE_OAUTH_REDIRECT_URI: https://${TASKFLOW_DOMAIN}/api/v1/oauth/gmail/callback/
+    OUTLOOK_OAUTH_REDIRECT_URI: https://${TASKFLOW_DOMAIN}/api/v1/oauth/outlook/callback/
+    SLACK_OAUTH_REDIRECT_URI: https://${TASKFLOW_DOMAIN}/api/v1/oauth/slack/callback/
+    ZOOM_OAUTH_REDIRECT_URI: https://${TASKFLOW_DOMAIN}/api/v1/oauth/zoom/callback/
+    SOURCE_SYNC_INTERVAL_SECONDS: "60"
+    MEDIA_ROOT: /app/media
+    # Half the default: the worker holds the file, its parsed text and up to three base64 images at once.
+    ATTACHMENT_MAX_BYTES: "4194304"
+    SEED_DEMO: "0"
+  volumes:
+    - media:/app/media
+
+services:
+  postgres:
+    <<: *limits
+    image: postgres:17-alpine
+    env_file: ./secrets/postgres.env
+    environment:
+      POSTGRES_DB: taskflow
+      POSTGRES_USER: taskflow
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    mem_limit: 192m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taskflow -d taskflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    <<: *limits
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "48mb", "--maxmemory-policy", "noeviction"]
+    mem_limit: 64m
+    cpus: 0.25
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    <<: *backend
+    environment:
+      <<: *backend-environment
+      RUN_MIGRATIONS: "1"
+      WEB_SERVER: gunicorn
+      # One process with threads: the app is I/O bound and each extra process costs ~60 MB.
+      GUNICORN_WORKERS: "1"
+      GUNICORN_CMD_ARGS: "--threads 4"
+    mem_limit: 256m
+    cpus: 0.5
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/', timeout=3).read()"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 10
+
+  # One process for tasks and the beat schedule (-B): a prefork master + child + separate beat
+  # cost ~280 MB here. Solo pool does not enforce task time limits; every outbound call has its
+  # own timeout, and no source OAuth app is configured on this host.
+  celery-worker:
+    <<: *backend
+    command: ["celery", "-A", "config.celery:app", "worker", "-B", "--pool=solo", "--loglevel=info", "--prefetch-multiplier=1", "--schedule", "/tmp/celerybeat-schedule"]
+    mem_limit: 192m
+    cpus: 0.5
+    depends_on:
+      backend: {condition: service_healthy}
+
+  web:
+    <<: *limits
+    image: caddy:2-alpine
+    volumes:
+      - ./web/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./web/dist:/srv:ro
+    ports:
+      - "127.0.0.1:8095:8080"
+    mem_limit: 64m
+    cpus: 0.25
+    depends_on:
+      backend: {condition: service_healthy}
+
+networks:
+  taskflow:
+
+volumes:
+  postgres:
+  media:

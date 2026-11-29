@@ -1,0 +1,9 @@
+# Local HTTPS for OAuth
+
+Start-TaskFlow starts this gateway and opens **https://localhost:5174** once the certificate below exists. Otherwise start Docker Compose normally, then run `powershell -ExecutionPolicy Bypass -File scripts/start-local-https.ps1` from the repository root and open **https://localhost:5174**. Use that same origin for the application, OAuth start and registered callbacks; the app switches `127.0.0.1` addresses to `localhost`, so callbacks on `127.0.0.1` cannot complete. This optional gateway listens only on IPv4 loopback and forwards HTTP requests and WebSocket upgrades to the existing local app at `127.0.0.1:5173`.
+
+By default it reuses the ignored certificate files `slack-api-spike/certs/localhost.pem` and `localhost-key.pem`. Override their paths with `TASKFLOW_HTTPS_CERT` and `TASKFLOW_HTTPS_KEY` if needed. The certificate must cover `localhost` and be trusted by your browser; the gateway does not install a certificate authority or change trust settings. An untrusted certificate will show a browser warning. The built-in guide at `/guides/connect-accounts/index.html#local` includes first-time certificate setup instructions. On macOS/Linux, run `node scripts/local-https-proxy.mjs` from the repository root after preparing the certificates.
+
+Configure the Slack application redirect URL and TaskFlow's Slack redirect setting to the same HTTPS callback URL under `https://localhost:5174`. Include `https://localhost:5174` in the backend's trusted CSRF origins. Keep OAuth start, callback, and the logged-in application on this same origin. This is a local development gateway, not public hosting.
+
+Startup logs and its PID are under the ignored `.baseline-results` directory. The gateway does not log requests, OAuth callback URLs, query strings, headers, or bodies. Stop the process using its recorded PID after verifying it is the gateway process. Run proxy tests with `node --test scripts/local-https-proxy.test.mjs`.

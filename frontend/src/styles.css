@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Interface scale. Large screens get 110% (the size the UI was judged at); --screen is
+     one viewport height expressed in zoomed units so full-height layouts still fit. */
+  --ui-zoom: 1;
+  --screen: calc(100vh / var(--ui-zoom));
+  /* Day: warm paper and green-grey ink. */
+  --paper: 235 233 226;
+  --cloud: 247 246 242;
+  --mist: 228 226 218;
+  --line: 217 214 204;
+  --ink: 45 53 49;
+  --steel: 93 101 95;
+  --faint: 135 140 132;
+  --sea: 63 111 98;
+  --saffron: 165 128 63;
+  --berry: 164 73 61;
+  --shadow: 45 53 49;
+  color-scheme: light;
+  color: rgb(var(--ink));
+  background: rgb(var(--paper));
+  /* Typography: MiSans, no faux bold or
+     italics, tabular figures so times and counts line up. */
+  font-family: MiSans, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --ui-zoom: 1.1;
+    zoom: var(--ui-zoom);
+  }
+}
+
+/* Night: deep slate paper and warm off-white ink (after the Quant dawn period). */
+:root[data-theme="night"] {
+  --paper: 23 28 32;
+  --cloud: 31 37 41;
+  --mist: 39 46 50;
+  --line: 55 62 64;
+  --ink: 230 227 217;
+  --steel: 180 186 177;
+  --faint: 142 151 142;
+  --sea: 127 168 150;
+  --saffron: 199 168 119;
+  --berry: 214 128 112;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+body,
+#root {
+  background: rgb(var(--paper));
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: min(320px, 100%);
+  min-height: var(--screen);
+}
+
+#root {
+  min-height: var(--screen);
+}
+
+button,
+a,
+select,
+input {
+  outline-color: rgb(var(--sea));
+  outline-offset: 2px;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+@layer components {
+  .surface {
+    @apply border border-line/70 bg-cloud shadow-soft;
+  }
+
+  .toolbar-control {
+    @apply h-10 rounded-lg border border-line bg-cloud px-3 text-sm text-ink shadow-soft outline-none transition hover:border-steel/40 focus:border-ink/60 focus:ring-2 focus:ring-ink/10 disabled:cursor-not-allowed disabled:bg-mist disabled:text-steel;
+  }
+
+  .icon-button {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-line bg-cloud text-ink shadow-soft transition hover:border-steel/40 hover:bg-mist disabled:cursor-not-allowed disabled:text-steel;
+  }
+
+  .primary-button {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-ink bg-ink px-4 text-sm font-semibold text-paper shadow-soft transition hover:bg-ink/85 active:scale-[0.99] disabled:cursor-not-allowed disabled:border-line disabled:bg-mist disabled:text-steel;
+  }
+
+  .secondary-button {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-line bg-cloud px-4 text-sm font-semibold text-ink shadow-soft transition hover:border-steel/40 hover:bg-mist disabled:cursor-not-allowed disabled:text-steel;
+  }
+
+  /* Rhine chip: hairline border, near-square corners, small tracked caps. */
+  .pill {
+    @apply inline-flex min-h-[22px] items-center rounded-full border border-transparent px-2.5 text-[11.5px] font-semibold uppercase leading-none tracking-[0.08em];
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-line bg-cloud px-3 py-2.5 text-sm text-ink shadow-soft outline-none transition placeholder:text-faint/70 hover:border-steel/40 focus:border-ink/60 focus:ring-2 focus:ring-ink/10 disabled:cursor-not-allowed disabled:bg-mist disabled:text-steel;
+  }
+
+  .field-label {
+    @apply mb-2 block text-[11.5px] font-normal uppercase leading-4 tracking-[0.1em] text-faint;
+  }
+
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4 backdrop-blur-sm;
+  }
+
+  .modal-panel {
+    @apply max-h-[calc(var(--screen)*0.9)] w-full max-w-md overflow-y-auto rounded-xl border border-line bg-cloud p-6 text-ink shadow-panel;
+  }
+
+  /* Rhine range toggles: text only, the active option is ink with a 2px underline. */
+  .segmented {
+    @apply grid gap-1 border-b border-line;
+  }
+
+  .segment {
+    @apply min-h-9 px-2 pb-1 text-[12.5px] font-normal uppercase tracking-[0.1em] text-faint transition hover:text-ink;
+  }
+
+  .segment-active {
+    @apply font-medium text-ink shadow-[inset_0_-2px_0_currentColor];
+  }
+
+  /* Label typography.
+     Labels: 9-10px tracked caps, regular weight, faint; "EN / 中文" with the
+     Chinese part at 60% opacity. Kicker: the ink-coloured label above a title. */
+  .eyebrow {
+    @apply text-[11.5px] font-normal uppercase leading-4 tracking-[0.09em] text-faint;
+  }
+
+  .eyebrow i,
+  .kicker i,
+  .field-label i {
+    @apply not-italic opacity-60;
+  }
+
+  .kicker {
+    @apply text-[11.5px] font-normal uppercase leading-4 tracking-label text-ink;
+  }
+
+  /* Titles: bold, tight tracking, tabular figures. */
+  .display {
+    @apply font-semibold tracking-display;
+  }
+
+  .title-xl {
+    @apply text-[34px] font-semibold leading-[1.08] tracking-display md:text-[40px];
+  }
+
+  /* A quiet hairline that closes a title block. */
+  .rule {
+    @apply h-px bg-ink/15;
+  }
+
+  /* Large counters are light, not bold. */
+  .figure {
+    @apply font-normal leading-none tracking-[-0.02em];
+  }
+
+  /* Values under labels: semibold, tabular. */
+  .value {
+    @apply text-[15.5px] font-semibold leading-5 text-ink;
+  }
+}
+
+/* Compact time fields show the value, not the native clock glyph (the picker still opens on click). */
+.time-compact::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+/* Dropdowns: customizable <select> where supported (Chromium), native menu elsewhere.
+   Keeps native keyboard, form and accessibility behaviour. */
+select.toolbar-control,
+select.field {
+  cursor: pointer;
+}
+
+@supports (appearance: base-select) {
+  select.toolbar-control,
+  select.field {
+    appearance: base-select;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  select.toolbar-control::picker-icon,
+  select.field::picker-icon {
+    color: rgb(var(--faint));
+    transition: rotate 0.2s ease;
+  }
+
+  select.toolbar-control:open::picker-icon,
+  select.field:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  select.toolbar-control::picker(select),
+  select.field::picker(select) {
+    appearance: base-select;
+    margin-top: 6px;
+    padding: 4px;
+    min-width: anchor-size(width);
+    border: 1px solid rgb(var(--line));
+    border-radius: 12px;
+    background: rgb(var(--cloud));
+    color: rgb(var(--ink));
+    box-shadow: 0 18px 40px -22px rgb(var(--shadow) / 0.4);
+    opacity: 0;
+    translate: 0 -4px;
+    transition: opacity 0.15s ease, translate 0.15s ease, overlay 0.15s allow-discrete, display 0.15s allow-discrete;
+  }
+
+  select.toolbar-control:open::picker(select),
+  select.field:open::picker(select) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    select.toolbar-control:open::picker(select),
+    select.field:open::picker(select) {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+
+  select.toolbar-control option,
+  select.field option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: rgb(var(--ink));
+    cursor: pointer;
+  }
+
+  select.toolbar-control option:hover,
+  select.field option:hover,
+  select.toolbar-control option:focus-visible,
+  select.field option:focus-visible {
+    background: rgb(var(--mist));
+    outline: none;
+  }
+
+  select.toolbar-control option:checked,
+  select.field option:checked {
+    font-weight: 600;
+  }
+
+  select.toolbar-control option::checkmark,
+  select.field option::checkmark {
+    order: 1;
+    margin-left: auto;
+    color: rgb(var(--sea));
+  }
+}
+
+/* Native menus in other browsers still follow the theme colours. */
+select option {
+  background: rgb(var(--cloud));
+  color: rgb(var(--ink));
+}

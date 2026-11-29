@@ -1,0 +1,874 @@
+{
+  "fixture_version": 1,
+  "reference_at": "2026-09-21T00:00:00+10:00",
+  "provider": "rules",
+  "model": "deterministic-time-rules",
+  "total": 32,
+  "passed": 13,
+  "results": [
+    {
+      "id": "iso-deadline",
+      "category": "deadline",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "2026-09-21T14:00:00+10:00",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "explicit",
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "english-deadline",
+      "category": "deadline",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "September 21, 2026 at 2pm",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reversed-deadline",
+      "category": "deadline",
+      "passed": false,
+      "expected": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "21 September 2026",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "date-only",
+      "category": "date",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-09-21"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "2026-09-21",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-deadline",
+      "category": "missing",
+      "passed": true,
+      "expected": [
+        {}
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {}
+        }
+      ]
+    },
+    {
+      "id": "missing-meeting",
+      "category": "missing",
+      "passed": false,
+      "expected": [
+        {
+          "review_reasons": [
+            "missing_meeting_date"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {}
+        }
+      ]
+    },
+    {
+      "id": "missing-meeting-time",
+      "category": "missing",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-09-21",
+          "review_reasons": [
+            "missing_meeting_time"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "missing_meeting_time"
+          ],
+          "time_interpretation": {
+            "source_text": "2026-09-21",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-end",
+      "category": "missing",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-09-21",
+          "review_reasons": [
+            "missing_meeting_end"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "missing_meeting_end"
+          ],
+          "time_interpretation": {
+            "source_text": "2026-09-21 at 2pm",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compact-window",
+      "category": "range",
+      "passed": false,
+      "expected": [
+        {
+          "starts_at": "2026-09-21T04:00:00+00:00",
+          "ends_at": "2026-09-21T06:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "missing_meeting_time"
+          ],
+          "time_interpretation": {
+            "source_text": "2026-09-21",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "24h-window",
+      "category": "range",
+      "passed": false,
+      "expected": [
+        {
+          "starts_at": "2026-09-21T04:00:00+00:00",
+          "ends_at": "2026-09-21T06:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "missing_meeting_time"
+          ],
+          "time_interpretation": {
+            "source_text": "21 September 2026",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "overnight-explicit",
+      "category": "range",
+      "passed": true,
+      "expected": [
+        {
+          "starts_at": "2026-09-21T13:00:00+00:00",
+          "ends_at": "2026-09-21T15:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": "2026-09-21T13:00:00+00:00",
+          "ends_at": "2026-09-21T15:00:00+00:00",
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "2026-09-21T23:00+10:00, 2026-09-22T01:00+10:00",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "explicit",
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reversed-window-review",
+      "category": "range",
+      "passed": false,
+      "expected": [
+        {
+          "due_date": "2026-09-21",
+          "review_reasons": [
+            "invalid_meeting_range"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "missing_meeting_time"
+          ],
+          "time_interpretation": {
+            "source_text": "2026-09-21",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "category": "relative",
+      "passed": false,
+      "expected": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {}
+        }
+      ]
+    },
+    {
+      "id": "tomorrow",
+      "category": "relative",
+      "passed": false,
+      "expected": [
+        {
+          "due_at": "2026-09-22T04:30:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {}
+        }
+      ]
+    },
+    {
+      "id": "next-weekday",
+      "category": "relative",
+      "passed": false,
+      "expected": [
+        {
+          "starts_at": "2026-09-30T04:00:00+00:00",
+          "ends_at": "2026-09-30T05:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {}
+        }
+      ]
+    },
+    {
+      "id": "weekday-review",
+      "category": "relative",
+      "passed": false,
+      "expected": [
+        {
+          "review_reasons": [
+            "ambiguous_relative_date"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {}
+        }
+      ]
+    },
+    {
+      "id": "end-month",
+      "category": "relative",
+      "passed": false,
+      "expected": [
+        {
+          "due_date": "2026-09-30"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {}
+        }
+      ]
+    },
+    {
+      "id": "beijing",
+      "category": "timezone",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-21T06:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T06:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "2026-09-21T14:00",
+            "source_timezone": "Asia/Shanghai",
+            "timezone_basis": "explicit",
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "new-york",
+      "category": "timezone",
+      "passed": false,
+      "expected": [
+        {
+          "starts_at": "2026-09-21T18:00:00+00:00",
+          "ends_at": "2026-09-21T19:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "missing_meeting_time"
+          ],
+          "time_interpretation": {
+            "source_text": "September 21, 2026",
+            "source_timezone": "America/New_York",
+            "timezone_basis": "explicit",
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "offset",
+      "category": "timezone",
+      "passed": false,
+      "expected": [
+        {
+          "due_at": "2026-09-21T06:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T14:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "2026-09-21 at 2pm",
+            "source_timezone": "UTC",
+            "timezone_basis": "explicit",
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "us-ambiguous",
+      "category": "timezone",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-09-21",
+          "review_reasons": [
+            "ambiguous_timezone"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "ambiguous_timezone"
+          ],
+          "time_interpretation": {
+            "source_text": "2026-09-21T14:00",
+            "source_timezone": null,
+            "timezone_basis": "ambiguous",
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sydney-gap",
+      "category": "dst",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-10-04",
+          "review_reasons": [
+            "nonexistent_local_time"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-10-04",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "nonexistent_local_time"
+          ],
+          "time_interpretation": {
+            "source_text": "2026-10-04T02:30",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sydney-fold",
+      "category": "dst",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-04-05",
+          "review_reasons": [
+            "ambiguous_local_time"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-04-05",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "ambiguous_local_time"
+          ],
+          "time_interpretation": {
+            "source_text": "2026-04-05T02:30",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gap-offset-valid",
+      "category": "dst",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-10-03T16:30:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-10-03T16:30:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "2026-10-04T02:30:00+10:00",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "explicit",
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "multi-distinct",
+      "category": "multiple",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00"
+        },
+        {
+          "starts_at": "2026-09-22T05:00:00+00:00",
+          "ends_at": "2026-09-22T06:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "2026-09-21T14:00+10:00",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "explicit",
+            "precision": "instant"
+          }
+        },
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": "2026-09-22T05:00:00+00:00",
+          "ends_at": "2026-09-22T06:00:00+00:00",
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "2026-09-22T15:00+10:00, 2026-09-22T16:00+10:00",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "explicit",
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "multi-no-leak",
+      "category": "multiple",
+      "passed": false,
+      "expected": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00"
+        },
+        {}
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "2026-09-21T14:00+10:00",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "explicit",
+            "precision": "instant"
+          }
+        },
+        {
+          "due_at": "2026-09-21T04:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "2026-09-21T14:00+10:00",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "explicit",
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "multi-sentences",
+      "category": "multiple",
+      "passed": false,
+      "expected": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00"
+        },
+        {
+          "starts_at": "2026-09-22T05:00:00+00:00",
+          "ends_at": "2026-09-22T06:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-22",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "missing_meeting_end"
+          ],
+          "time_interpretation": {
+            "source_text": "2026-09-21T14:00+10:00, 2026-09-22",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "explicit",
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "multi-zones",
+      "category": "multiple",
+      "passed": false,
+      "expected": [
+        {
+          "due_at": "2026-09-21T06:00:00+00:00"
+        },
+        {
+          "starts_at": "2026-09-21T18:00:00+00:00",
+          "ends_at": "2026-09-21T19:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T06:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "2026-09-21T14:00",
+            "source_timezone": "Asia/Shanghai",
+            "timezone_basis": "explicit",
+            "precision": "instant"
+          }
+        },
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "missing_meeting_time"
+          ],
+          "time_interpretation": {
+            "source_text": "2026-09-21",
+            "source_timezone": "America/New_York",
+            "timezone_basis": "explicit",
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chinese-relative",
+      "category": "relative",
+      "passed": false,
+      "expected": [
+        {
+          "due_at": "2026-09-22T04:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {}
+        }
+      ]
+    },
+    {
+      "id": "chinese-window",
+      "category": "range",
+      "passed": false,
+      "expected": [
+        {
+          "starts_at": "2026-09-21T04:00:00+00:00",
+          "ends_at": "2026-09-21T06:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "missing_meeting_end"
+          ],
+          "time_interpretation": {
+            "source_text": "2026\u5e749\u670821\u65e5\u4e0b\u53482\u70b9",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "five-ambiguous",
+      "category": "missing",
+      "passed": false,
+      "expected": [
+        {
+          "due_date": "2026-09-21",
+          "review_reasons": [
+            "ambiguous_clock"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "missing_meeting_time"
+          ],
+          "time_interpretation": {
+            "source_text": "2026-09-21",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "invalid-date",
+      "category": "missing",
+      "passed": false,
+      "expected": [
+        {
+          "review_reasons": [
+            "invalid_source_date"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {}
+        }
+      ]
+    }
+  ]
+}

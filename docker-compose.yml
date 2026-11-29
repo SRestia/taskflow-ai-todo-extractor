@@ -1,0 +1,221 @@
+x-source-environment: &source-environment
+  # Optional local add-ons, installed from Connections > Local into the addons volume.
+  OCR_ADDON_DIR: /opt/addons/ocr
+  LOCAL_MODEL_DIR: /opt/addons/local-model
+  GOOGLE_OAUTH_CLIENT_ID: ${GOOGLE_OAUTH_CLIENT_ID:-}
+  GOOGLE_OAUTH_CLIENT_SECRET: ${GOOGLE_OAUTH_CLIENT_SECRET:-}
+  MICROSOFT_OAUTH_CLIENT_ID: ${MICROSOFT_OAUTH_CLIENT_ID:-}
+  MICROSOFT_OAUTH_CLIENT_SECRET: ${MICROSOFT_OAUTH_CLIENT_SECRET:-}
+  MICROSOFT_OAUTH_TENANT_ID: ${MICROSOFT_OAUTH_TENANT_ID:-common}
+  OUTLOOK_OAUTH_REDIRECT_URI: ${OUTLOOK_OAUTH_REDIRECT_URI:-https://localhost:5174/api/v1/oauth/outlook/callback/}
+  SLACK_CLIENT_ID: ${SLACK_CLIENT_ID:-}
+  SLACK_CLIENT_SECRET: ${SLACK_CLIENT_SECRET:-}
+  SLACK_OAUTH_REDIRECT_URI: ${SLACK_OAUTH_REDIRECT_URI:-https://localhost:5174/api/v1/oauth/slack/callback/}
+  ZOOM_OAUTH_CLIENT_ID: ${ZOOM_OAUTH_CLIENT_ID:-}
+  ZOOM_OAUTH_CLIENT_SECRET: ${ZOOM_OAUTH_CLIENT_SECRET:-}
+  ZOOM_OAUTH_PUBLIC_CLIENT: ${ZOOM_OAUTH_PUBLIC_CLIENT:-}
+  ZOOM_OAUTH_REDIRECT_URI: ${ZOOM_OAUTH_REDIRECT_URI:-https://localhost:5174/api/v1/oauth/zoom/callback/}
+  SOURCE_INITIAL_SYNC_DAYS: ${SOURCE_INITIAL_SYNC_DAYS:-7}
+  SOURCE_TOKEN_ENCRYPTION_KEYS: ${SOURCE_TOKEN_ENCRYPTION_KEYS:-}
+  SOURCE_OAUTH_REDIRECT_URI: ${SOURCE_OAUTH_REDIRECT_URI:-https://localhost:5174/api/v1/oauth/gmail/callback/}
+  SOURCE_SYNC_INTERVAL_SECONDS: ${SOURCE_SYNC_INTERVAL_SECONDS:-60}
+  SOURCE_SYNC_PAGES_PER_RUN: ${SOURCE_SYNC_PAGES_PER_RUN:-5}
+  GMAIL_INITIAL_SYNC_DAYS: ${GMAIL_INITIAL_SYNC_DAYS:-7}
+  DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+  AI_DEEPSEEK_MODEL: ${AI_DEEPSEEK_MODEL:-deepseek-flash}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  AI_OPENAI_MODEL: ${AI_OPENAI_MODEL:-gpt-5-mini}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  AI_ANTHROPIC_MODEL: ${AI_ANTHROPIC_MODEL:-claude-opus-5-5}
+  AI_LOCAL_MODEL_ENABLED: ${AI_LOCAL_MODEL_ENABLED:-true}
+  # The local model (Qwen3.5 on llama.cpp) runs inside the worker once installed from the app.
+  AI_QWEN_BACKEND: llamacpp
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-tasks}
+      POSTGRES_USER: ${POSTGRES_USER:-tasks}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tasks_dev_password}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+    volumes:
+      - addons:/opt/addons  # Optional local model and OCR, installed from the app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      <<: *source-environment
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-compose-secret}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,https://localhost:5174,https://127.0.0.1:5174}
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,https://localhost:5174,https://127.0.0.1:5174}
+      POSTGRES_DB: ${POSTGRES_DB:-tasks}
+      POSTGRES_USER: ${POSTGRES_USER:-tasks}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tasks_dev_password}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      REDIS_URL: redis://redis:6379/0
+      AI_TEXT_PROVIDER: ${AI_TEXT_PROVIDER:-deepseek}
+      AI_TEXT_MODEL: ${AI_TEXT_MODEL:-mock-text-extractor-v1}
+      AI_GLINER_MODEL: ${AI_GLINER_MODEL:-urchade/gliner_small-v2.1}
+      AI_GLINER_DEVICE: ${AI_GLINER_DEVICE:-cpu}
+      AI_GLINER_THRESHOLD: ${AI_GLINER_THRESHOLD:-0.4}
+      AI_VISION_PROVIDER: ${AI_VISION_PROVIDER:-hybrid_ocr}
+      AI_VISION_MODEL: ${AI_VISION_MODEL:-easyocr-en}
+      AI_EASYOCR_LANGS: ${AI_EASYOCR_LANGS:-en}
+      AI_EASYOCR_GPU: ${AI_EASYOCR_GPU:-false}
+      AI_EASYOCR_THRESHOLD: ${AI_EASYOCR_THRESHOLD:-0.3}
+      AI_PADDLEOCR_LANG: ${AI_PADDLEOCR_LANG:-ch}
+      AI_PADDLEOCR_MODEL: ${AI_PADDLEOCR_MODEL:-PP-OCRv5}
+      AI_PADDLEOCR_DEVICE: ${AI_PADDLEOCR_DEVICE:-cpu}
+      AI_PADDLEOCR_ENGINE: ${AI_PADDLEOCR_ENGINE:-onnxruntime}
+      AI_PADDLEOCR_THRESHOLD: ${AI_PADDLEOCR_THRESHOLD:-0.3}
+      AI_HYBRID_OCR_ENGLISH_THRESHOLD: ${AI_HYBRID_OCR_ENGLISH_THRESHOLD:-0.65}
+      HF_HOME: /app/.cache/huggingface
+      EASYOCR_MODULE_PATH: /app/.cache/easyocr
+      PADDLEX_HOME: /app/.cache/paddlex
+      MEDIA_ROOT: /app/media
+      RUN_MIGRATIONS: "1"
+      SEED_DEMO: ${SEED_DEMO:-0}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["sh", "/app/entrypoint.sh"]
+
+  celery-worker:
+    build:
+      context: ./backend
+    volumes:
+      - addons:/opt/addons  # Optional local model and OCR, installed from the app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    mem_limit: ${CELERY_WORKER_MEMORY_LIMIT:-6g}
+    cpus: ${CELERY_WORKER_CPUS:-4.0}
+    environment:
+      <<: *source-environment
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      TOKENIZERS_PARALLELISM: "false"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-compose-secret}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,https://localhost:5174,https://127.0.0.1:5174}
+      POSTGRES_DB: ${POSTGRES_DB:-tasks}
+      POSTGRES_USER: ${POSTGRES_USER:-tasks}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tasks_dev_password}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      REDIS_URL: redis://redis:6379/0
+      AI_TEXT_PROVIDER: ${AI_TEXT_PROVIDER:-deepseek}
+      AI_TEXT_MODEL: ${AI_TEXT_MODEL:-mock-text-extractor-v1}
+      AI_GLINER_MODEL: ${AI_GLINER_MODEL:-urchade/gliner_small-v2.1}
+      AI_GLINER_DEVICE: ${AI_GLINER_DEVICE:-cpu}
+      AI_GLINER_THRESHOLD: ${AI_GLINER_THRESHOLD:-0.4}
+      AI_VISION_PROVIDER: ${AI_VISION_PROVIDER:-hybrid_ocr}
+      AI_VISION_MODEL: ${AI_VISION_MODEL:-easyocr-en}
+      AI_EASYOCR_LANGS: ${AI_EASYOCR_LANGS:-en}
+      AI_EASYOCR_GPU: ${AI_EASYOCR_GPU:-false}
+      AI_EASYOCR_THRESHOLD: ${AI_EASYOCR_THRESHOLD:-0.3}
+      AI_PADDLEOCR_LANG: ${AI_PADDLEOCR_LANG:-ch}
+      AI_PADDLEOCR_MODEL: ${AI_PADDLEOCR_MODEL:-PP-OCRv5}
+      AI_PADDLEOCR_DEVICE: ${AI_PADDLEOCR_DEVICE:-cpu}
+      AI_PADDLEOCR_ENGINE: ${AI_PADDLEOCR_ENGINE:-onnxruntime}
+      AI_PADDLEOCR_THRESHOLD: ${AI_PADDLEOCR_THRESHOLD:-0.3}
+      AI_HYBRID_OCR_ENGLISH_THRESHOLD: ${AI_HYBRID_OCR_ENGLISH_THRESHOLD:-0.65}
+      HF_HOME: /app/.cache/huggingface
+      EASYOCR_MODULE_PATH: /app/.cache/easyocr
+      PADDLEX_HOME: /app/.cache/paddlex
+      MEDIA_ROOT: /app/media
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["celery", "-A", "config.celery:app", "worker", "--loglevel=info", "--concurrency=${CELERY_WORKER_CONCURRENCY:-2}", "--prefetch-multiplier=1"]
+
+  celery-beat:
+    build:
+      context: ./backend
+    volumes:
+      - addons:/opt/addons  # Optional local model and OCR, installed from the app
+    environment:
+      <<: *source-environment
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-compose-secret}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,https://localhost:5174,https://127.0.0.1:5174}
+      POSTGRES_DB: ${POSTGRES_DB:-tasks}
+      POSTGRES_USER: ${POSTGRES_USER:-tasks}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tasks_dev_password}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      REDIS_URL: redis://redis:6379/0
+      AI_TEXT_PROVIDER: ${AI_TEXT_PROVIDER:-deepseek}
+      AI_TEXT_MODEL: ${AI_TEXT_MODEL:-mock-text-extractor-v1}
+      AI_GLINER_MODEL: ${AI_GLINER_MODEL:-urchade/gliner_small-v2.1}
+      AI_GLINER_DEVICE: ${AI_GLINER_DEVICE:-cpu}
+      AI_GLINER_THRESHOLD: ${AI_GLINER_THRESHOLD:-0.4}
+      AI_VISION_PROVIDER: ${AI_VISION_PROVIDER:-hybrid_ocr}
+      AI_VISION_MODEL: ${AI_VISION_MODEL:-easyocr-en}
+      AI_EASYOCR_LANGS: ${AI_EASYOCR_LANGS:-en}
+      AI_EASYOCR_GPU: ${AI_EASYOCR_GPU:-false}
+      AI_EASYOCR_THRESHOLD: ${AI_EASYOCR_THRESHOLD:-0.3}
+      AI_PADDLEOCR_LANG: ${AI_PADDLEOCR_LANG:-ch}
+      AI_PADDLEOCR_MODEL: ${AI_PADDLEOCR_MODEL:-PP-OCRv5}
+      AI_PADDLEOCR_DEVICE: ${AI_PADDLEOCR_DEVICE:-cpu}
+      AI_PADDLEOCR_ENGINE: ${AI_PADDLEOCR_ENGINE:-onnxruntime}
+      AI_PADDLEOCR_THRESHOLD: ${AI_PADDLEOCR_THRESHOLD:-0.3}
+      AI_HYBRID_OCR_ENGLISH_THRESHOLD: ${AI_HYBRID_OCR_ENGLISH_THRESHOLD:-0.65}
+      HF_HOME: /app/.cache/huggingface
+      EASYOCR_MODULE_PATH: /app/.cache/easyocr
+      PADDLEX_HOME: /app/.cache/paddlex
+      MEDIA_ROOT: /app/media
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["celery", "-A", "config.celery:app", "beat", "--loglevel=info"]
+
+  frontend:
+    build:
+      context: ./frontend
+    environment:
+      VITE_API_BASE_URL: ""
+      VITE_API_PROXY_TARGET: http://backend:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  postgres-data:
+  addons:

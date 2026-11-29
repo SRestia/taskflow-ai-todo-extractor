@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Outlook API Spike</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div><h1>Outlook API Spike</h1><p id="status">Checking connection...</p></div>
+      <div class="actions">
+        <a class="button primary" href="/auth/microsoft">Connect Microsoft</a>
+        <button id="refreshButton" class="button" type="button">Refresh data</button>
+        <button id="logoutButton" class="button danger" type="button">Disconnect</button>
+      </div>
+    </header>
+    <main>
+      <section class="column">
+        <div class="columnHeader"><h2>Outlook mail</h2><span id="messageCount">0</span></div>
+        <div id="messageList" class="list"></div>
+      </section>
+      <section class="column">
+        <div class="columnHeader"><h2>Calendar</h2><span id="eventCount">0</span></div>
+        <div id="eventList" class="list"></div>
+      </section>
+    </main>
+    <script src="/main.js" type="module"></script>
+  </body>
+</html>

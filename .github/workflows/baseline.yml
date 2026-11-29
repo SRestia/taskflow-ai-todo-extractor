@@ -1,0 +1,67 @@
+name: Development baseline
+
+# Manual trigger for now: add push / pull_request back once a run on GitHub-hosted runners has passed.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: baseline-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    # Do not execute fork-controlled code on a team-owned runner.
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPOSE_PROJECT_NAME: taskflow-ci-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Check out complete history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify Docker and Compose
+        run: |
+          docker version
+          docker compose version
+          results="$RUNNER_TEMP/taskflow-results-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$results"
+          echo "BASELINE_RESULTS_DIR=$results" >> "$GITHUB_ENV"
+
+      - name: Scan Git history for secrets
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            git --redact=100 --log-opts=--all /repo
+
+      - name: Build isolated test images
+        id: images
+        if: ${{ !cancelled() }}
+        run: docker compose -f compose.ci.yml build backend frontend
+
+      - name: Start isolated PostgreSQL
+        id: database
+        if: ${{ !cancelled() && steps.images.outcome == 'success' }}
+        run: docker compose -f compose.ci.yml up -d --wait postgres
+
+      - name: Backend checks and full tests
+        if: ${{ !cancelled() && steps.database.outcome == 'success' }}
+        run: docker compose -f compose.ci.yml run --rm backend
+
+      - name: Frontend checks, tests and build
+        if: ${{ !cancelled() && steps.images.outcome == 'success' }}
+        run: docker compose -f compose.ci.yml run --rm frontend
+
+      - name: Standalone API spike syntax checks
+        if: ${{ !cancelled() && steps.images.outcome == 'success' }}
+        run: docker compose -f compose.ci.yml run --rm spikes
+
+      - name: Remove isolated CI containers
+        if: ${{ always() }}
+        run: docker compose -f compose.ci.yml down --remove-orphans

@@ -1,0 +1,7 @@
+# Optional local OCR add-on, installed from Connections > Switch engine > Images (apps/ai/ocr_addon.py).
+# CPU-only PyTorch: no deployment here uses a GPU, and the default CUDA wheels add several GB.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+torchvision==0.29.2+cpu
+-r requirements-easyocr.txt
+-r requirements-paddleocr.txt

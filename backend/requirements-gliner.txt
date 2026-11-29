@@ -1,0 +1,2 @@
+# Optional local GLiNER text extractor.
+gliner==0.2.28

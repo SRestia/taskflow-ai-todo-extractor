@@ -1,0 +1,25 @@
+{
+	admin off
+	auto_https off
+	servers {
+		# The host Caddy in front of this one sets X-Forwarded-For/Proto; keep them.
+		trusted_proxies static private_ranges
+	}
+}
+
+:8080 {
+	encode zstd gzip
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

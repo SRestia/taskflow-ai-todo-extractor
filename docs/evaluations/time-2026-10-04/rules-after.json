@@ -1,0 +1,1011 @@
+{
+  "fixture_version": 1,
+  "reference_at": "2026-09-21T00:00:00+10:00",
+  "provider": "rules",
+  "runtime": {
+    "packages": {
+      "gliner": "0.2.28",
+      "torch": "2.14.1",
+      "transformers": "5.13.1",
+      "huggingface-hub": "1.33.0",
+      "tzdata": "2026.3",
+      "icalendar": "7.3.0"
+    },
+    "device": null,
+    "threshold": null,
+    "cloud_llm": false
+  },
+  "model": "deterministic-time-rules",
+  "total": 32,
+  "passed": 32,
+  "results": [
+    {
+      "id": "iso-deadline",
+      "category": "deadline",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Please submit the budget by 2026-09-21T14:00:00+10:00.",
+            "source_timezone": "UTC+10:00",
+            "timezone_basis": "explicit",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "english-deadline",
+      "category": "deadline",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Please submit the report by September 21, 2026 at 2pm.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reversed-deadline",
+      "category": "deadline",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Please send the report at 2pm on 21 September 2026.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "date-only",
+      "category": "date",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-09-21"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Please submit the report by 2026-09-21.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-deadline",
+      "category": "missing",
+      "passed": true,
+      "expected": [
+        {}
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Please prepare the budget.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-meeting",
+      "category": "missing",
+      "passed": true,
+      "expected": [
+        {
+          "review_reasons": [
+            "missing_meeting_date"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "missing_meeting_date"
+          ],
+          "time_interpretation": {
+            "source_text": "Team meeting at 5pm.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-meeting-time",
+      "category": "missing",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-09-21",
+          "review_reasons": [
+            "missing_meeting_time"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "missing_meeting_time"
+          ],
+          "time_interpretation": {
+            "source_text": "Team meeting on 2026-09-21.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-end",
+      "category": "missing",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-09-21",
+          "review_reasons": [
+            "missing_meeting_end"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "missing_meeting_end"
+          ],
+          "time_interpretation": {
+            "source_text": "Team meeting on 2026-09-21 at 2pm.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compact-window",
+      "category": "range",
+      "passed": true,
+      "expected": [
+        {
+          "starts_at": "2026-09-21T04:00:00+00:00",
+          "ends_at": "2026-09-21T06:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": "2026-09-21T04:00:00+00:00",
+          "ends_at": "2026-09-21T06:00:00+00:00",
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Team meeting on 2026-09-21 from 2pm to 4pm.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "range"
+          }
+        }
+      ]
+    },
+    {
+      "id": "24h-window",
+      "category": "range",
+      "passed": true,
+      "expected": [
+        {
+          "starts_at": "2026-09-21T04:00:00+00:00",
+          "ends_at": "2026-09-21T06:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": "2026-09-21T04:00:00+00:00",
+          "ends_at": "2026-09-21T06:00:00+00:00",
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Team meeting on 21 September 2026, 14:00-16:00.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "range"
+          }
+        }
+      ]
+    },
+    {
+      "id": "overnight-explicit",
+      "category": "range",
+      "passed": true,
+      "expected": [
+        {
+          "starts_at": "2026-09-21T13:00:00+00:00",
+          "ends_at": "2026-09-21T15:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": "2026-09-21T13:00:00+00:00",
+          "ends_at": "2026-09-21T15:00:00+00:00",
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Team meeting 2026-09-21T23:00+10:00 to 2026-09-22T01:00+10:00.",
+            "source_timezone": "UTC+10:00",
+            "timezone_basis": "explicit",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "range"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reversed-window-review",
+      "category": "range",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-09-21",
+          "review_reasons": [
+            "invalid_meeting_range"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "invalid_meeting_range"
+          ],
+          "time_interpretation": {
+            "source_text": "Team meeting on 2026-09-21 from 4pm to 2pm.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "category": "relative",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Please send the report today at 2pm.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": "2026-09-21T00:00:00+10:00",
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tomorrow",
+      "category": "relative",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-22T04:30:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-22T04:30:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Please submit the report tomorrow at 14:30.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": "2026-09-21T00:00:00+10:00",
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "next-weekday",
+      "category": "relative",
+      "passed": true,
+      "expected": [
+        {
+          "starts_at": "2026-09-30T04:00:00+00:00",
+          "ends_at": "2026-09-30T05:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": "2026-09-30T04:00:00+00:00",
+          "ends_at": "2026-09-30T05:00:00+00:00",
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Team meeting next Wednesday from 2pm to 3pm.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": "2026-09-21T00:00:00+10:00",
+            "precision": "range"
+          }
+        }
+      ]
+    },
+    {
+      "id": "weekday-review",
+      "category": "relative",
+      "passed": true,
+      "expected": [
+        {
+          "review_reasons": [
+            "ambiguous_relative_date"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "ambiguous_relative_date"
+          ],
+          "time_interpretation": {
+            "source_text": "Team meeting Wednesday at 5pm.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end-month",
+      "category": "relative",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-09-30"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-30",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Please submit the report by the end of this month.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": "2026-09-21T00:00:00+10:00",
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beijing",
+      "category": "timezone",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-21T06:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T06:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Please submit the report at Beijing time 2026-09-21T14:00.",
+            "source_timezone": "Asia/Shanghai",
+            "timezone_basis": "explicit",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "new-york",
+      "category": "timezone",
+      "passed": true,
+      "expected": [
+        {
+          "starts_at": "2026-09-21T18:00:00+00:00",
+          "ends_at": "2026-09-21T19:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": "2026-09-21T18:00:00+00:00",
+          "ends_at": "2026-09-21T19:00:00+00:00",
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Team meeting on September 21, 2026 from 2pm to 3pm New York time.",
+            "source_timezone": "America/New_York",
+            "timezone_basis": "explicit",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "range"
+          }
+        }
+      ]
+    },
+    {
+      "id": "offset",
+      "category": "timezone",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-21T06:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T06:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Please send the report on 2026-09-21 at 2pm UTC+08:00.",
+            "source_timezone": "UTC+08:00",
+            "timezone_basis": "explicit",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "us-ambiguous",
+      "category": "timezone",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-09-21",
+          "review_reasons": [
+            "ambiguous_timezone"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "ambiguous_timezone"
+          ],
+          "time_interpretation": {
+            "source_text": "Team meeting at US time 2026-09-21T14:00.",
+            "source_timezone": null,
+            "timezone_basis": "ambiguous",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sydney-gap",
+      "category": "dst",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-10-04",
+          "review_reasons": [
+            "nonexistent_local_time"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-10-04",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "nonexistent_local_time"
+          ],
+          "time_interpretation": {
+            "source_text": "Please send the report by 2026-10-04T02:30.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sydney-fold",
+      "category": "dst",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-04-05",
+          "review_reasons": [
+            "ambiguous_local_time"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-04-05",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "ambiguous_local_time"
+          ],
+          "time_interpretation": {
+            "source_text": "Please send the report by 2026-04-05T02:30.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gap-offset-valid",
+      "category": "dst",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-10-03T16:30:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-10-03T16:30:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Please send the report by 2026-10-04T02:30:00+10:00.",
+            "source_timezone": "UTC+10:00",
+            "timezone_basis": "explicit",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "multi-distinct",
+      "category": "multiple",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00"
+        },
+        {
+          "starts_at": "2026-09-22T05:00:00+00:00",
+          "ends_at": "2026-09-22T06:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Submit report by 2026-09-21T14:00+10:00.",
+            "source_timezone": "UTC+10:00",
+            "timezone_basis": "explicit",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "instant"
+          }
+        },
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": "2026-09-22T05:00:00+00:00",
+          "ends_at": "2026-09-22T06:00:00+00:00",
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Team meeting 2026-09-22T15:00+10:00 to 2026-09-22T16:00+10:00.",
+            "source_timezone": "UTC+10:00",
+            "timezone_basis": "explicit",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "range"
+          }
+        }
+      ]
+    },
+    {
+      "id": "multi-no-leak",
+      "category": "multiple",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00"
+        },
+        {}
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Submit report by 2026-09-21T14:00+10:00.",
+            "source_timezone": "UTC+10:00",
+            "timezone_basis": "explicit",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "instant"
+          }
+        },
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Prepare the slides.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "multi-sentences",
+      "category": "multiple",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00"
+        },
+        {
+          "starts_at": "2026-09-22T05:00:00+00:00",
+          "ends_at": "2026-09-22T06:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T04:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Submit report by 2026-09-21T14:00+10:00",
+            "source_timezone": "UTC+10:00",
+            "timezone_basis": "explicit",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "instant"
+          }
+        },
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": "2026-09-22T05:00:00+00:00",
+          "ends_at": "2026-09-22T06:00:00+00:00",
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Team meeting on 2026-09-22 from 3pm to 4pm.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "range"
+          }
+        }
+      ]
+    },
+    {
+      "id": "multi-zones",
+      "category": "multiple",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-21T06:00:00+00:00"
+        },
+        {
+          "starts_at": "2026-09-21T18:00:00+00:00",
+          "ends_at": "2026-09-21T19:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-21T06:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Submit report by Beijing time 2026-09-21T14:00.",
+            "source_timezone": "Asia/Shanghai",
+            "timezone_basis": "explicit",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "instant"
+          }
+        },
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": "2026-09-21T18:00:00+00:00",
+          "ends_at": "2026-09-21T19:00:00+00:00",
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "Team meeting on 2026-09-21 from 2pm to 3pm New York time.",
+            "source_timezone": "America/New_York",
+            "timezone_basis": "explicit",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "range"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chinese-relative",
+      "category": "relative",
+      "passed": true,
+      "expected": [
+        {
+          "due_at": "2026-09-22T04:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": "2026-09-22T04:00:00+00:00",
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "\u8bf7\u660e\u5929\u4e0b\u53482\u70b9\u63d0\u4ea4\u62a5\u544a\u3002",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": "2026-09-21T00:00:00+10:00",
+            "precision": "instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chinese-window",
+      "category": "range",
+      "passed": true,
+      "expected": [
+        {
+          "starts_at": "2026-09-21T04:00:00+00:00",
+          "ends_at": "2026-09-21T06:00:00+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": "2026-09-21T04:00:00+00:00",
+          "ends_at": "2026-09-21T06:00:00+00:00",
+          "review_reasons": [],
+          "time_interpretation": {
+            "source_text": "\u4f1a\u8bae\u4e8e2026\u5e749\u670821\u65e5\u4e0b\u53482\u70b9\u52304\u70b9\u3002",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "range"
+          }
+        }
+      ]
+    },
+    {
+      "id": "five-ambiguous",
+      "category": "missing",
+      "passed": true,
+      "expected": [
+        {
+          "due_date": "2026-09-21",
+          "review_reasons": [
+            "ambiguous_clock"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": "2026-09-21",
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "ambiguous_clock"
+          ],
+          "time_interpretation": {
+            "source_text": "Meeting on 2026-09-21 at 5.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "invalid-date",
+      "category": "missing",
+      "passed": true,
+      "expected": [
+        {
+          "review_reasons": [
+            "invalid_source_date"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "due_at": null,
+          "due_date": null,
+          "starts_at": null,
+          "ends_at": null,
+          "review_reasons": [
+            "invalid_source_date"
+          ],
+          "time_interpretation": {
+            "source_text": "Please submit the report by 2026-02-30 at 2pm.",
+            "source_timezone": "Australia/Sydney",
+            "timezone_basis": "default",
+            "planning_timezone": "Australia/Sydney",
+            "reference_at": null,
+            "precision": "unknown"
+          }
+        }
+      ]
+    }
+  ]
+}

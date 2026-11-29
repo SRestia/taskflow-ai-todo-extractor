@@ -1,0 +1,2 @@
+# Production web server for the cloud deploy only.
+gunicorn==23.0.0

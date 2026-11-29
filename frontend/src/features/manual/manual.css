@@ -1,0 +1,47 @@
+/* Native documentation: the same palette, typography and page scroll as the app. */
+.manual-chapter-layout { display: grid; gap: 2rem; align-items: start; }
+.manual-reading-column { min-width: 0; }
+.manual-chapter-rail { display: none; }
+.manual-pagination { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgb(var(--line)); }
+.manual-page-link { display: flex; align-items: center; gap: 1rem; min-width: 0; padding: 1.25rem; border: 1px solid rgb(var(--line)); border-radius: 8px; background: rgb(var(--cloud)); color: rgb(var(--ink)); font-size: 15px; overflow-wrap: anywhere; transition: background-color .15s, border-color .15s; }
+.manual-page-link:hover { background: rgb(var(--mist)); border-color: rgb(var(--steel) / .5); }
+.manual-page-link-next { justify-content: flex-end; text-align: right; }
+@media (min-width: 1280px) {
+  .manual-chapter-layout { grid-template-columns: minmax(0, 1fr) 16rem; gap: clamp(2rem, 3vw, 4rem); }
+  .manual-chapter-rail { display: block; position: sticky; top: 1.5rem; border-left: 1px solid rgb(var(--line)); padding-left: 1.25rem; }
+}
+@media (max-width: 540px) {
+  .manual-pagination { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .manual-page-link { padding: 1rem; min-height: 5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .manual-page-link { transition: none; } }
+.manual-article { color: rgb(var(--steel)); font-size: 15px; line-height: 1.85; overflow-wrap: anywhere; }
+.manual-article h2, .manual-article h3, .manual-article strong { color: rgb(var(--ink)); }
+.manual-article h3 { margin: 2.5rem 0 1rem; font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: -.02em; }
+.manual-article p { margin: 1rem 0; }
+.manual-article a { color: rgb(var(--sea)); text-decoration: underline; text-underline-offset: 4px; }
+.manual-article a:hover { color: rgb(var(--ink)); }
+.manual-article ol, .manual-article ul { padding-left: 1.5rem; margin: 1.25rem 0; }
+.manual-article ol { list-style: decimal; }
+.manual-article ul { list-style: disc; }
+.manual-article li { margin: .75rem 0; padding-left: .25rem; }
+.manual-article li::marker { color: rgb(var(--faint)); }
+.manual-article code { font-size: .88em; color: rgb(var(--ink)); }
+.manual-article pre { margin: 1.5rem 0; padding: 1.25rem; border: 1px solid rgb(var(--line)); background: rgb(var(--cloud)); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+.manual-article .note { margin: 1.75rem 0; padding: 1rem 1.25rem; border-left: 2px solid rgb(var(--sea)); background: rgb(var(--sea) / .06); }
+.manual-article .pending { border-color: rgb(var(--saffron)); background: rgb(var(--saffron) / .06); }
+.manual-article .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+.manual-article table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.manual-article th, .manual-article td { text-align: left; vertical-align: top; padding: .85rem; border-bottom: 1px solid rgb(var(--line)); }
+.manual-article th { color: rgb(var(--ink)); background: rgb(var(--cloud)); font-weight: 600; }
+.manual-article figure { margin: 2rem 0; }
+.manual-article figure a { display: block; }
+.manual-article img { display: block; width: 100%; height: auto; border: 1px solid rgb(var(--line)); border-radius: 8px; }
+:root[data-theme="night"] .manual-article img { filter: brightness(.8); }
+.manual-article figure a:hover img, .manual-article figure a:focus-visible img { filter: none; }
+.manual-article figcaption, .manual-article .muted { color: rgb(var(--faint)); font-size: 13px; line-height: 1.6; }
+.manual-article figcaption { margin-top: .75rem; }
+.manual-article .step-result { color: rgb(var(--sea)); }
+.manual-article .tag { display: inline-block; font-size: 12px; color: rgb(var(--sea)); border: 1px solid rgb(var(--sea) / .3); border-radius: 4px; padding: 0 .5rem; margin-right: .5rem; }
+.manual-article details { margin: 1.5rem 0; }
+.manual-article summary { cursor: pointer; color: rgb(var(--ink)); font-weight: 600; }
